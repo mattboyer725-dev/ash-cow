@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build a Roblox AI game that&#x27;s safe for kids (2026)</title>
+<meta name="description" content="How to build a Roblox game with AI and keep young players safe: family mode, chat screening, a report button and an incident log. A guide for parents.">
+<link rel="canonical" href="https://ash-cow.vercel.app/guides/roblox-ai-game-safe-for-kids.html">
+<meta property="og:title" content="Build a Roblox AI game that&#x27;s safe for kids (2026)">
+<meta property="og:description" content="How to build a Roblox game with AI and keep young players safe: family mode, chat screening, a report button and an incident log. A guide for parents.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ash-cow.vercel.app/guides/roblox-ai-game-safe-for-kids.html">
+<meta property="og:image" content="https://ash-cow.vercel.app/og.jpg">
+<meta name="theme-color" content="#17143a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/kits/kits.css">
+<style>
+.guide{max-width:760px;margin:0 auto;padding:40px 20px 48px}
+.guide h2{margin-top:36px}
+.guide p,.guide li{line-height:1.65}
+.guide ol.how{padding-left:1.3em}
+.guide ol.how>li{margin:14px 0}
+.guide code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(122,92,255,.10);padding:.1em .35em;border-radius:5px}
+.guide pre{background:#17143a;color:#f3f1ff;padding:14px 16px;border-radius:12px;overflow:auto;font-size:.9em;line-height:1.5}
+.guide pre code{background:none;padding:0;color:inherit}
+.guide .note{border-left:4px solid #7a5cff;background:rgba(122,92,255,.07);padding:12px 16px;border-radius:0 10px 10px 0}
+.guide .cta{border:2px solid #7a5cff;border-radius:16px;padding:20px 22px;margin:36px 0}
+.guide .cta h2{margin-top:0}
+.guide .cta .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.guide .updated{opacity:.7;font-size:.92em}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Build a Roblox AI game that's safe for kids", "description": "How to build a Roblox game with AI and keep young players safe: family mode, chat screening, a report button and an incident log. A guide for parents.", "step": [{"@type": "HowToStep", "position": 1, "name": "Build with an AI helper", "text": "Connect an AI helper to Roblox Studio and describe the game in plain English."}, {"@type": "HowToStep", "position": 2, "name": "Keep strangers out while you build", "text": "Limit the game to the owner, their friends and family accounts until it's ready."}, {"@type": "HowToStep", "position": 3, "name": "Screen chat", "text": "Block personal details, other-app invites and meet-up questions before they're delivered."}, {"@type": "HowToStep", "position": 4, "name": "Add a report button", "text": "Give every player an always-visible way to report someone, and log it for a grown-up to review."}, {"@type": "HowToStep", "position": 5, "name": "Review before you open it", "text": "Check the incident log, fill in Roblox's content questionnaire, then open the game."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to let my kid build Roblox games with AI?", "acceptedAnswer": {"@type": "Answer", "text": "Building is safe; what matters is who can join and chat. Keep the game to family while you build, screen chat, and add a report button before anyone else plays."}}, {"@type": "Question", "name": "What does the chat guard block?", "acceptedAnswer": {"@type": "Answer", "text": "Personal info (phone numbers, emails, addresses), other-app invites, meet-up and location questions, and secrecy or picture requests, including disguised spellings."}}, {"@type": "Question", "name": "Which kit is right for my child?", "acceptedAnswer": {"@type": "Answer", "text": "The Safe Build Kit is for any age, with no combat or trading. The Teen Build Kit is for 13 to 17 and opens combat, horror and fair trading with the same protections."}}]}</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/kits.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#7a5cff"/><path d="M13 5.5 20 9.5v7L13 20.5 6 16.5v-7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M6 9.5 13 13.5l7-4M13 13.5v7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Build Kits</a>
+    <nav aria-label="Kits">
+      <a href="/kits.html">All kits</a>
+      <a href="/safe-build-kit.html">Safe Build Kit</a>
+      <a href="/teen-build-kit.html">Teen Build Kit</a>
+      <a href="/kits.html#compare">Compare</a>
+    </nav>
+    <a class="btn go small" href="#kits">Get a kit</a>
+  </div>
+</header>
+<main>
+<article class="guide">
+<h1>Build a Roblox AI game that's safe for kids</h1>
+<p class="lede">Use AI to build the game, and switch on protection for young players from the first minute.</p>
+<p class="updated">Updated December 2026</p>
+<p>AI makes it easy for a kid (or a parent) to build a real Roblox game in an afternoon. The part AI won't do on its own is keeping young players safe. Here's how to build with AI and switch protection on from the start.</p>
+<h2>What Roblox already does</h2>
+<ul>
+<li>Roblox checks ages before chat, filters chat, and its moderators act on reports.</li>
+<li>Parents can link to a child's account and control chat, spending and screen time.</li>
+</ul>
+<p>Your game can add a second layer on top, aimed at the things that put kids at risk in games.</p>
+<h2>Step by step</h2>
+<ol class="how">
+<li><b>Build with an AI helper.</b> Connect Claude or a free AI helper to Studio (see <a href="/guides/connect-claude-to-roblox-studio.html">how to connect Claude to Roblox Studio</a>) and describe the game in plain English.</li>
+<li><b>Keep strangers out while you build.</b> Make the game private, or check every joiner against a family list and turn others away, so a game that's made public by mistake can't fill up with strangers.</li>
+<li><b>Screen chat before it's delivered.</b> Block phone numbers, emails, addresses, other-app invites ("add me on…") and "where do you live" questions. Watch for disguises: spaced letters, number swaps, fancy fonts and messages split over several lines.</li>
+<li><b>Add a report button.</b> Always on screen, three taps, logged for a grown-up, and it points the child to Roblox's own Report and Block too.</li>
+<li><b>Review before opening it.</b> Read the incident log, fill in Roblox's content questionnaire truthfully, then open the game.</li>
+</ol>
+<div class="note"><p><b>No filter catches everything.</b> Determined people invent new spellings. Treat a quiet log as "nothing caught", not "nothing happened", and keep talking with your kids about who they meet online.</p></div>
+<div class="cta">
+<h2>Skip the setup</h2>
+<p>Both Build Kits switch all of this on from the first minute: family mode, a chat guard that sees through disguised spellings, a report button, an incident log and moderator alerts, plus starter games built for young players. The Safe kit is for all ages; the Teen kit adds combat, horror and fair trading for 13 to 17.</p>
+<div class="actions">
+<a class="btn teen" href="/s/ready-teen-build-kit-open">Teen Build Kit Open <span class="amt">$11.11</span></a>
+<a class="btn family" href="/s/ready-safe-build-kit-open">Safe Build Kit Open, all ages <span class="amt">$11.11</span></a>
+</div>
+<p class="fine">One-time price, Mac or Windows, 7-day refund. Works with a free AI helper, Claude pay-as-you-go or your own key. <a href="/kits.html#compare">Compare all kits</a>.</p>
+</div>
+<section class="faq-wrap"><h2>Questions</h2><div class="faq"><details><summary>Is it safe to let my kid build Roblox games with AI?</summary><p>Building is safe; what matters is who can join and chat. Keep the game to family while you build, screen chat, and add a report button before anyone else plays.</p></details><details><summary>What does the chat guard block?</summary><p>Personal info (phone numbers, emails, addresses), other-app invites, meet-up and location questions, and secrecy or picture requests, including disguised spellings.</p></details><details><summary>Which kit is right for my child?</summary><p>The Safe Build Kit is for any age, with no combat or trading. The Teen Build Kit is for 13 to 17 and opens combat, horror and fair trading with the same protections.</p></details></div></section>
+</article>
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <a class="brand" href="/kits.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#7a5cff"/><path d="M13 5.5 20 9.5v7L13 20.5 6 16.5v-7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M6 9.5 13 13.5l7-4M13 13.5v7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Build Kits</a>
+      <p class="fine" style="margin-top:12px;max-width:42ch">Build Roblox games with Claude Code, with protection for young players switched on. Sold through ASH COW. $9.99 each, one-time, with a 7-day refund.</p>
+    </div>
+    <div>
+      <h4>Kits</h4>
+      <ul>
+        <li><a href="/safe-build-kit.html">Safe Build Kit, all ages</a></li>
+        <li><a href="/teen-build-kit.html">Teen Build Kit, 13 to 17</a></li>
+        <li><a href="/kits.html#compare">Compare the kits</a></li>
+        <li><a href="/s/ready-safe-build-kit">Buy the Safe Build Kit</a></li>
+        <li><a href="/s/ready-safe-build-kit-open">Safe Build Kit Open (no Claude plan needed)</a></li>
+        <li><a href="/s/ready-teen-build-kit">Buy the Teen Build Kit</a></li>
+        <li><a href="/s/ready-teen-build-kit-open">Teen Build Kit Open (no Claude plan needed)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Free guides</h4>
+      <ul>
+        <li><a href="/guides/connect-claude-to-roblox-studio.html">Connect Claude to Roblox Studio</a></li>
+        <li><a href="/guides/make-a-roblox-game-with-ai-free.html">Make a Roblox game with AI for free</a></li>
+        <li><a href="/guides/roblox-ai-game-safe-for-kids.html">A Roblox AI game that's safe for kids</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ASH COW</h4>
+      <ul>
+        <li><a href="/shop">Shop</a></li>
+        <li><a href="/">Barn</a></li>
+        <li><a href="/truth">Truth</a></li>
+        <li><a href="/kits.html#questions">Help and refunds</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">Build Kits are independent products and are not affiliated with, endorsed by, or sponsored by Roblox Corporation or Anthropic. Roblox and Roblox Studio are trademarks of Roblox Corporation. Claude and Claude Code are trademarks of Anthropic. Made by Matt Boyer, Aequitas Core, Stamford, CT.</p>
+</footer>
+</body>
+</html>

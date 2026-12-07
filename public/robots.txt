@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /d/
+Disallow: /paid
+
+Sitemap: https://ash-cow.vercel.app/sitemap.xml

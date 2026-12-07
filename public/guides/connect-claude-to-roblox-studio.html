@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to connect Claude to Roblox Studio (built-in MCP, 2026)</title>
+<meta name="description" content="Connect Claude Code or Claude Desktop to Roblox Studio with Studio&#x27;s built-in MCP server: turn it on, connect, check it works. Mac and Windows commands.">
+<link rel="canonical" href="https://ash-cow.vercel.app/guides/connect-claude-to-roblox-studio.html">
+<meta property="og:title" content="How to connect Claude to Roblox Studio (built-in MCP, 2026)">
+<meta property="og:description" content="Connect Claude Code or Claude Desktop to Roblox Studio with Studio&#x27;s built-in MCP server: turn it on, connect, check it works. Mac and Windows commands.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ash-cow.vercel.app/guides/connect-claude-to-roblox-studio.html">
+<meta property="og:image" content="https://ash-cow.vercel.app/og.jpg">
+<meta name="theme-color" content="#17143a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/kits/kits.css">
+<style>
+.guide{max-width:760px;margin:0 auto;padding:40px 20px 48px}
+.guide h2{margin-top:36px}
+.guide p,.guide li{line-height:1.65}
+.guide ol.how{padding-left:1.3em}
+.guide ol.how>li{margin:14px 0}
+.guide code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(122,92,255,.10);padding:.1em .35em;border-radius:5px}
+.guide pre{background:#17143a;color:#f3f1ff;padding:14px 16px;border-radius:12px;overflow:auto;font-size:.9em;line-height:1.5}
+.guide pre code{background:none;padding:0;color:inherit}
+.guide .note{border-left:4px solid #7a5cff;background:rgba(122,92,255,.07);padding:12px 16px;border-radius:0 10px 10px 0}
+.guide .cta{border:2px solid #7a5cff;border-radius:16px;padding:20px 22px;margin:36px 0}
+.guide .cta h2{margin-top:0}
+.guide .cta .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.guide .updated{opacity:.7;font-size:.92em}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to connect Claude to Roblox Studio", "description": "Connect Claude Code or Claude Desktop to Roblox Studio with Studio's built-in MCP server: turn it on, connect, check it works. Mac and Windows commands.", "step": [{"@type": "HowToStep", "position": 1, "name": "Update Roblox Studio and install Claude", "text": "Install the latest Roblox Studio and Claude Code or Claude Desktop, and open each once."}, {"@type": "HowToStep", "position": 2, "name": "Turn on Studio's MCP server", "text": "In Studio, open Assistant, click the ... menu, choose Manage MCP Servers and turn on Enable Studio as MCP server."}, {"@type": "HowToStep", "position": 3, "name": "Connect Claude", "text": "Use Quick connect in the same panel to turn on Claude Code or Claude Desktop, or add the server yourself with one command."}, {"@type": "HowToStep", "position": 4, "name": "Restart and check", "text": "Restart Claude, then run /mcp in Claude Code (or check the tools list in Claude Desktop) and confirm Roblox_Studio is connected."}, {"@type": "HowToStep", "position": 5, "name": "Ask for something small", "text": "With a place open in Studio, ask Claude to add a part or read a script, and approve the request."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to download a Roblox MCP plugin?", "acceptedAnswer": {"@type": "Answer", "text": "No. Roblox Studio now has the MCP server built in: turn it on under Assistant \u203a \u22ef \u203a Manage MCP Servers. The older separate download is archived."}}, {"@type": "Question", "name": "Does this work with Claude Desktop and Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both are in Studio's Quick connect list, and Claude Code can also be connected with the claude mcp add command above."}}, {"@type": "Question", "name": "Is it safe for my place?", "acceptedAnswer": {"@type": "Answer", "text": "Claude can change your open place, so it asks before running tools. Only connect clients you trust and keep backups of important places."}}, {"@type": "Question", "name": "Can I do this without a Claude subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Other MCP clients work too, including free AI helpers. The Open editions of the Build Kits set up a free helper for you."}}]}</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/kits.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#7a5cff"/><path d="M13 5.5 20 9.5v7L13 20.5 6 16.5v-7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M6 9.5 13 13.5l7-4M13 13.5v7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Build Kits</a>
+    <nav aria-label="Kits">
+      <a href="/kits.html">All kits</a>
+      <a href="/safe-build-kit.html">Safe Build Kit</a>
+      <a href="/teen-build-kit.html">Teen Build Kit</a>
+      <a href="/kits.html#compare">Compare</a>
+    </nav>
+    <a class="btn go small" href="#kits">Get a kit</a>
+  </div>
+</header>
+<main>
+<article class="guide">
+<h1>How to connect Claude to Roblox Studio</h1>
+<p class="lede">Turn on Studio's built-in MCP server, connect Claude Code or Claude Desktop, and check it works. About five minutes, Mac or Windows.</p>
+<p class="updated">Updated December 2026</p>
+<p>Roblox Studio has its own MCP server built in. MCP (Model Context Protocol) is the standard that lets AI tools like Claude read and change your open place. You switch it on in Studio and point Claude at it. No plugin download is needed.</p>
+<div class="note"><p><b>Old guides mention a separate download</b> (the Rust "studio-rust-mcp-server"). Roblox has archived it and now recommends the MCP server built into Studio, which is what this guide uses.</p></div>
+<h2>Step by step</h2>
+<ol class="how">
+<li><b>Update Roblox Studio and install Claude.</b> Install the latest Roblox Studio and either <a href="https://claude.com/download">Claude Desktop</a> or Claude Code. Open each once.</li>
+<li><b>Turn on Studio's MCP server.</b> Open a place in Studio, then open <b>Assistant</b> › <b>⋯</b> › <b>Manage MCP Servers</b> and turn on <b>Enable Studio as MCP server</b>.</li>
+<li><b>Connect Claude.</b> The same panel shows <b>Quick connect</b>. Turn on Claude Code or Claude Desktop there. If your client isn't listed, install it and restart Studio. To add it yourself in Claude Code instead:
+<pre><code># Mac
+claude mcp add Roblox_Studio -- /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP
+
+# Windows (PowerShell)
+claude mcp add Roblox_Studio -- cmd.exe /c "%LOCALAPPDATA%\Roblox\mcp.bat"</code></pre>
+Use one or the other, not both: two connections load every Studio tool twice.</li>
+<li><b>Restart and check.</b> Restart Claude. In Claude Code type <code>/mcp</code>; <code>Roblox_Studio</code> should show as connected. In Claude Desktop the Studio tools appear in the tools menu.</li>
+<li><b>Ask for something small.</b> With a place open, try: <i>"Add a red part above the spawn and anchor it."</i> Claude asks to run a tool; approve it and the part appears.</li>
+</ol>
+<div class="note"><p><b>Only connect AI tools you trust.</b> Roblox warns that MCP clients can read and modify content in your open places. Keep a copy of anything important.</p></div>
+<h2>If it doesn't connect</h2>
+<ul>
+<li><b>Claude doesn't see Studio:</b> Studio must be open <i>with a place open</i>, and Enable Studio as MCP server must be on.</li>
+<li><b>Tools show up twice:</b> you connected with Quick connect and with the command. Turn Quick connect off, or remove the command with <code>claude mcp remove Roblox_Studio</code>.</li>
+<li><b>Still nothing:</b> quit Claude completely (check the menu bar or system tray), restart Studio, then start Claude again.</li>
+</ul>
+<div class="cta">
+<h2>Skip the setup</h2>
+<p>The Build Kits connect Claude (or a free AI helper) to Studio with one double-click, then add starter games, plain-English commands and a child-safety layer that blocks personal info and other-app invites in chat.</p>
+<div class="actions">
+<a class="btn teen" href="/s/ready-teen-build-kit-open">Teen Build Kit Open <span class="amt">$11.11</span></a>
+<a class="btn family" href="/s/ready-safe-build-kit-open">Safe Build Kit Open, all ages <span class="amt">$11.11</span></a>
+</div>
+<p class="fine">One-time price, Mac or Windows, 7-day refund. Works with a free AI helper, Claude pay-as-you-go or your own key. <a href="/kits.html#compare">Compare all kits</a>.</p>
+</div>
+<section class="faq-wrap"><h2>Questions</h2><div class="faq"><details><summary>Do I need to download a Roblox MCP plugin?</summary><p>No. Roblox Studio now has the MCP server built in: turn it on under Assistant › ⋯ › Manage MCP Servers. The older separate download is archived.</p></details><details><summary>Does this work with Claude Desktop and Claude Code?</summary><p>Yes. Both are in Studio's Quick connect list, and Claude Code can also be connected with the <code>claude mcp add</code> command above.</p></details><details><summary>Is it safe for my place?</summary><p>Claude can change your open place, so it asks before running tools. Only connect clients you trust and keep backups of important places.</p></details><details><summary>Can I do this without a Claude subscription?</summary><p>Yes. Other MCP clients work too, including free AI helpers. The Open editions of the Build Kits set up a free helper for you.</p></details></div></section>
+</article>
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <a class="brand" href="/kits.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#7a5cff"/><path d="M13 5.5 20 9.5v7L13 20.5 6 16.5v-7z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M6 9.5 13 13.5l7-4M13 13.5v7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Build Kits</a>
+      <p class="fine" style="margin-top:12px;max-width:42ch">Build Roblox games with Claude Code, with protection for young players switched on. Sold through ASH COW. $9.99 each, one-time, with a 7-day refund.</p>
+    </div>
+    <div>
+      <h4>Kits</h4>
+      <ul>
+        <li><a href="/safe-build-kit.html">Safe Build Kit, all ages</a></li>
+        <li><a href="/teen-build-kit.html">Teen Build Kit, 13 to 17</a></li>
+        <li><a href="/kits.html#compare">Compare the kits</a></li>
+        <li><a href="/s/ready-safe-build-kit">Buy the Safe Build Kit</a></li>
+        <li><a href="/s/ready-safe-build-kit-open">Safe Build Kit Open (no Claude plan needed)</a></li>
+        <li><a href="/s/ready-teen-build-kit">Buy the Teen Build Kit</a></li>
+        <li><a href="/s/ready-teen-build-kit-open">Teen Build Kit Open (no Claude plan needed)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Free guides</h4>
+      <ul>
+        <li><a href="/guides/connect-claude-to-roblox-studio.html">Connect Claude to Roblox Studio</a></li>
+        <li><a href="/guides/make-a-roblox-game-with-ai-free.html">Make a Roblox game with AI for free</a></li>
+        <li><a href="/guides/roblox-ai-game-safe-for-kids.html">A Roblox AI game that's safe for kids</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ASH COW</h4>
+      <ul>
+        <li><a href="/shop">Shop</a></li>
+        <li><a href="/">Barn</a></li>
+        <li><a href="/truth">Truth</a></li>
+        <li><a href="/kits.html#questions">Help and refunds</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">Build Kits are independent products and are not affiliated with, endorsed by, or sponsored by Roblox Corporation or Anthropic. Roblox and Roblox Studio are trademarks of Roblox Corporation. Claude and Claude Code are trademarks of Anthropic. Made by Matt Boyer, Aequitas Core, Stamford, CT.</p>
+</footer>
+</body>
+</html>

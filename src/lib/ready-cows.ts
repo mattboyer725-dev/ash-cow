@@ -628,7 +628,7 @@ export const READY_COWS: CashCow[] = [
       problem:
         "Teens want to make the games they play: battlegrounds, horror, trading games. Kids' tools lock all of that out, and open tools leave teens exposed to the adults who use games to reach them.",
       mechanism:
-        "Double-click Start Here. A setup helper connects to Roblox Studio, installs eleven starter games and a teen safety layer, makes you the safety moderator and tests everything. Teen games can have combat, horror, trading and typed names up to Roblox's Moderate label. Messages sharing personal details, moving to other apps, asking where someone lives, secrecy and picture requests are blocked; gifts are blocked and lopsided trades alert you.",
+        "Double-click Start Here. A setup helper connects to Roblox Studio, installs eleven starter games and a teen safety layer, makes you the safety moderator and tests everything. Teen games can have combat, horror, trading and typed names up to Roblox's Moderate label. Messages sharing personal details, moving to other apps, asking where someone lives, secrecy and picture requests are blocked; gifts and very uneven trades are blocked.",
       whatYouGet: [
         "Double-click setup helper for Mac and Windows",
         "Eleven starter games: obby, roleplay town, pet collector with safe trading, garden, tycoon, campfire survival, battle arena, tower defense, hide and seek, fishing, haunted escape",
@@ -673,7 +673,7 @@ export const READY_COWS: CashCow[] = [
         },
         {
           heading: "Keep it safe",
-          body: "Your game starts private and in family mode. Open it to friends first, and to everyone only after the content questionnaire and /safety-review are done. Type /incidents once a week; watch for lopsided-trade alerts. If an adult is ever sexual toward a teen, asks for pictures, pushes to another app or asks where they live: report them to Roblox, report to the NCMEC CyberTipline (report.cybertip.org, 1-800-843-5678) in the US, and keep the records. Never save or forward images. In an emergency, call 911.",
+          body: "Your game starts private and in family mode. Open it to friends first, and to everyone only after the content questionnaire and /safety-review are done. Type /incidents once a week and check any trade alerts. If an adult is ever sexual toward a teen, asks for pictures, pushes to another app or asks where they live: report them to Roblox, report to the NCMEC CyberTipline (report.cybertip.org, 1-800-843-5678) in the US, and keep the records. Never save or forward images. In an emergency, call 911.",
         },
         {
           heading: "Help and refunds",
@@ -733,7 +733,7 @@ export const READY_COWS: CashCow[] = [
       problem:
         "Teens want to make the games they play: battlegrounds, horror, trading games. Kids' tools lock all of that out, and open tools leave teens exposed to the adults who use games to reach them.",
       mechanism:
-        "Double-click Start Here. A setup helper connects to Roblox Studio, installs eleven starter games and a teen safety layer, makes you the safety moderator and tests everything. Teen games can have combat, horror, trading and typed names up to Roblox's Moderate label. Messages sharing personal details, moving to other apps, asking where someone lives, secrecy and picture requests are blocked; gifts are blocked and lopsided trades alert you.",
+        "Double-click Start Here. A setup helper connects to Roblox Studio, installs eleven starter games and a teen safety layer, makes you the safety moderator and tests everything. Teen games can have combat, horror, trading and typed names up to Roblox's Moderate label. Messages sharing personal details, moving to other apps, asking where someone lives, secrecy and picture requests are blocked; gifts and very uneven trades are blocked.",
       whatYouGet: [
         "Double-click setup helper for Mac and Windows: choose a free AI helper, Claude pay-as-you-go, or your own key, and switch any time",
         "Eleven starter games: obby, roleplay town, pet collector with safe trading, garden, tycoon, campfire survival, battle arena, tower defense, hide and seek, fishing, haunted escape",
@@ -779,7 +779,7 @@ export const READY_COWS: CashCow[] = [
         },
         {
           heading: "Keep it safe",
-          body: "Your game starts private and in family mode. Open it to friends first, and to everyone only after the content questionnaire and /safety-review are done. Type /incidents once a week; watch for lopsided-trade alerts. If an adult is ever sexual toward a teen, asks for pictures, pushes to another app or asks where they live: report them to Roblox, report to the NCMEC CyberTipline (report.cybertip.org, 1-800-843-5678) in the US, and keep the records. Never save or forward images. In an emergency, call 911.",
+          body: "Your game starts private and in family mode. Open it to friends first, and to everyone only after the content questionnaire and /safety-review are done. Type /incidents once a week and check any trade alerts. If an adult is ever sexual toward a teen, asks for pictures, pushes to another app or asks where they live: report them to Roblox, report to the NCMEC CyberTipline (report.cybertip.org, 1-800-843-5678) in the US, and keep the records. Never save or forward images. In an emergency, call 911.",
         },
         {
           heading: "Help and refunds",

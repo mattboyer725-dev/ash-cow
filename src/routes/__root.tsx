@@ -31,6 +31,14 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap",
       },
     ],
+    // Vercel Web Analytics (cookie-free page views; free tier on Hobby, pauses at the monthly cap).
+    scripts: [
+      {
+        children:
+          "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };",
+      },
+      { src: "/_vercel/insights/script.js", defer: true },
+    ],
   }),
   component: () => (
     <html lang="en" suppressHydrationWarning>

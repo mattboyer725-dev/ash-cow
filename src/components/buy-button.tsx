@@ -12,8 +12,11 @@ export function BuyButton({
   cow,
   size = "lg",
   className,
+  trialId,
 }: {
   cow: CashCow;
+  /** Copy-learner trial this visitor is in, so a sale credits the version they saw. */
+  trialId?: string | null;
   size?: "default" | "lg";
   className?: string;
 }) {
@@ -37,7 +40,7 @@ export function BuyButton({
     setBusy(true);
     try {
       const res = await createCheckout({
-        data: { kitId: cow.id, name: cow.name, price: cow.price },
+        data: { kitId: cow.id, name: cow.name, price: cow.price, ...(trialId ? { trialId } : {}) },
       });
       if (!res.ok) {
         toast(res.error);

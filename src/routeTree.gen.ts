@@ -16,6 +16,7 @@ import { Route as PaidRouteImport } from './routes/paid'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TillRouteImport } from './routes/till'
 import { Route as TruthRouteImport } from './routes/truth'
+import { Route as ApiCopyLearnerRouteImport } from './routes/api/copy-learner'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiSalesRouteImport } from './routes/api/sales'
 import { Route as ApiStallsRouteImport } from './routes/api/stalls'
@@ -59,6 +60,11 @@ const TillRoute = TillRouteImport.update({
 const TruthRoute = TruthRouteImport.update({
   id: '/truth',
   path: '/truth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCopyLearnerRoute = ApiCopyLearnerRouteImport.update({
+  id: '/api/copy-learner',
+  path: '/api/copy-learner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/till': typeof TillRoute
   '/truth': typeof TruthRoute
+  '/api/copy-learner': typeof ApiCopyLearnerRoute
   '/api/health': typeof ApiHealthRoute
   '/api/sales': typeof ApiSalesRoute
   '/api/stalls': typeof ApiStallsRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/till': typeof TillRoute
   '/truth': typeof TruthRoute
+  '/api/copy-learner': typeof ApiCopyLearnerRoute
   '/api/health': typeof ApiHealthRoute
   '/api/sales': typeof ApiSalesRoute
   '/api/stalls': typeof ApiStallsRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/till': typeof TillRoute
   '/truth': typeof TruthRoute
+  '/api/copy-learner': typeof ApiCopyLearnerRoute
   '/api/health': typeof ApiHealthRoute
   '/api/sales': typeof ApiSalesRoute
   '/api/stalls': typeof ApiStallsRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/till'
     | '/truth'
+    | '/api/copy-learner'
     | '/api/health'
     | '/api/sales'
     | '/api/stalls'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/till'
     | '/truth'
+    | '/api/copy-learner'
     | '/api/health'
     | '/api/sales'
     | '/api/stalls'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/till'
     | '/truth'
+    | '/api/copy-learner'
     | '/api/health'
     | '/api/sales'
     | '/api/stalls'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   TillRoute: typeof TillRoute
   TruthRoute: typeof TruthRoute
+  ApiCopyLearnerRoute: typeof ApiCopyLearnerRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiSalesRoute: typeof ApiSalesRoute
   ApiStallsRoute: typeof ApiStallsRoute
@@ -287,6 +300,13 @@ declare module '@tanstack/react-router' {
       path: '/truth'
       fullPath: '/truth'
       preLoaderRoute: typeof TruthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/copy-learner': {
+      id: '/api/copy-learner'
+      path: '/api/copy-learner'
+      fullPath: '/api/copy-learner'
+      preLoaderRoute: typeof ApiCopyLearnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -363,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   TillRoute: TillRoute,
   TruthRoute: TruthRoute,
+  ApiCopyLearnerRoute: ApiCopyLearnerRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiSalesRoute: ApiSalesRoute,
   ApiStallsRoute: ApiStallsRoute,

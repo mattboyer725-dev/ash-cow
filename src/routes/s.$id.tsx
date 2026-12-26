@@ -4,6 +4,8 @@ import { BuyButton } from "@/components/buy-button";
 import { CopyButton } from "@/components/copy-button";
 import { Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
+import { chooseCopy } from "@/lib/copy-learner";
+import { COPY_VARIANTS } from "@/lib/copy-variants";
 import { READY_COWS } from "@/lib/ready-cows";
 import { useBarn } from "@/lib/store";
 import { shopHref } from "@/lib/till";
@@ -19,6 +21,42 @@ function StallPage() {
   const cows = useBarn((s) => s.cows);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  // Copy learner: only kits with approved versions ask which one to show; others are unchanged.
+  const hasVersions = (COPY_VARIANTS[id]?.length ?? 0) > 0;
+  const [copy, setCopy] = useState<{ headline: string; subhead: string } | null>(null);
+  const [trialId, setTrialId] = useState<string | null>(null);
+  const [copyReady, setCopyReady] = useState(!hasVersions);
+  useEffect(() => {
+    if (!hasVersions) return;
+    let live = true;
+    const key = `copy-trial:${id}`;
+    let prev: string | undefined;
+    try {
+      const stored = window.localStorage.getItem(key) ?? "";
+      if (/^[0-9a-f-]{36}$/i.test(stored)) prev = stored;
+    } catch {
+      // storage blocked: this visit just gets a fresh trial
+    }
+    chooseCopy({ data: { kitId: id, ...(prev ? { trialId: prev } : {}) } })
+      .then((res) => {
+        if (!live || !res.ok) return;
+        setTrialId(res.trialId);
+        setCopy(res.copy);
+        try {
+          window.localStorage.setItem(key, res.trialId);
+        } catch {
+          // ignore
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (live) setCopyReady(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [id, hasVersions]);
 
   const cow = READY_COWS.find((c) => c.id === id) ?? (mounted ? cows.find((c) => c.id === id) : undefined);
 
@@ -37,6 +75,7 @@ function StallPage() {
   }
 
   const page = cow.salesPage;
+  const hideUntilChosen = copyReady ? undefined : ({ visibility: "hidden" } as const);
 
   return (
     <Shell>
@@ -49,11 +88,15 @@ function StallPage() {
           />
         )}
         <p className="font-mono text-xs tracking-[0.2em] text-subtle uppercase">For sale</p>
-        <h1 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">{page.headline}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted">{page.subhead}</p>
+        <h1 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl" style={hideUntilChosen}>
+          {copy?.headline ?? page.headline}
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-muted" style={hideUntilChosen}>
+          {copy?.subhead ?? page.subhead}
+        </p>
         <p className="mt-6 font-mono text-3xl tabular-nums">{money(cow.price)}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          {mounted ? <BuyButton cow={cow} className="w-full sm:w-auto" /> : null}
+          {mounted ? <BuyButton cow={cow} trialId={trialId} className="w-full sm:w-auto" /> : null}
           {mounted ? <CopyButton text={shopHref(cow.id)} label="Copy link" className="w-full sm:w-auto" /> : null}
         </div>
         <div className="mt-10 flex flex-col gap-5 text-base leading-relaxed">

@@ -64,6 +64,8 @@ export const Route = createFileRoute("/api/stripe/webhook")({
               amount: sale.amount,
               paymentIntent: paymentIntentOf(object),
             });
+            const { creditSale } = await import("@/lib/copy-learner");
+            await creditSale(object.metadata, sale.kitId, sale.id);
           }
         } else if (REFUND_TYPES.has(event.type)) {
           const ref = refundRefOf(object);

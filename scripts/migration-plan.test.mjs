@@ -61,6 +61,7 @@ test("the auth schema ships outside the globbed directory", () => {
   assert.deepEqual(pendingMigrations(readdirSync(migrationsDir), []), [
     { name: "0002_sales.sql", path: "0002_sales.sql" },
     { name: "0003_sales_cents.sql", path: "0003_sales_cents.sql" },
+    { name: "0004_copy_learner.sql", path: "0004_copy_learner.sql" },
   ]);
   assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
 });

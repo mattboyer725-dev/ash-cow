@@ -6,6 +6,7 @@ const checkoutInput = z.object({
   kitId: z.string().min(1).max(80),
   name: z.string().min(1).max(80).optional(),
   price: z.number().min(9).max(99).optional(),
+  trialId: z.string().uuid().optional(),
 });
 
 const operatorInput = z.object({
@@ -75,7 +76,7 @@ export const createCheckout = createServerFn({ method: "POST" })
       submit_type: "pay",
       success_url: `${origin}/paid?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/s/${encodeURIComponent(data.kitId)}`,
-      metadata: { kitId: data.kitId, kitName: name },
+      metadata: { kitId: data.kitId, kitName: name, ...(data.trialId ? { trialId: data.trialId } : {}) },
       line_items: [
         {
           quantity: 1,
@@ -122,6 +123,8 @@ export const readCheckout = createServerFn({ method: "POST" })
     if (stored.status === "refunded") {
       return { ok: false as const, error: "That payment was refunded." };
     }
+    const { creditSale } = await import("./copy-learner");
+    await creditSale(session.metadata, sale.kitId, sale.id);
     return {
       ok: true as const,
       sale,

@@ -11,7 +11,23 @@
  */
 export type CopyVariant = { id: string; headline: string; subhead: string };
 
-export const COPY_VARIANTS: Record<string, CopyVariant[]> = {};
+export const COPY_VARIANTS: Record<string, CopyVariant[]> = {
+  // Teen Build Kit Open: two angles, both using only claims the listing already makes.
+  "ready-teen-build-kit-open": [
+    {
+      id: "safety-first",
+      headline: "Make Roblox games with your teen, with the predator protections switched on.",
+      subhead:
+        "Battles, horror, trading and tycoons, built together in plain English. Personal details, moving chats to other apps, meet-up requests and gifts are blocked inside your game. No AI subscription.",
+    },
+    {
+      id: "build-together",
+      headline: "Your teen designs the game. You build it together in plain English.",
+      subhead:
+        "Double-click setup, eleven starter games from battle arenas to haunted escapes, and a teen safety layer. Works with a free AI helper, so no subscription.",
+    },
+  ],
+};
 
 /** Share of visits that try a random version instead of the current best. */
 export const COPY_EPSILON = 0.15;

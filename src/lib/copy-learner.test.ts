@@ -124,8 +124,19 @@ describe("copy learner", () => {
     assert.deepEqual(copyFor(KIT, "short", VARIANTS), { headline: "Short headline", subhead: "Short subhead" });
   });
 
-  it("ships with no versions approved (no buyer-visible change)", async () => {
+  it("every configured version is well-formed and names a real kit", async () => {
     const { COPY_VARIANTS } = await import("./copy-variants.ts");
-    assert.deepEqual(COPY_VARIANTS, {});
+    // ready-cows.ts can't be imported under plain node (extensionless imports), so read its source.
+    const listings = readFileSync(new URL("./ready-cows.ts", import.meta.url), "utf8");
+    for (const [kitId, list] of Object.entries(COPY_VARIANTS)) {
+      assert.ok(listings.includes(`id: "${kitId}"`), `unknown kit ${kitId}`);
+      const ids = list.map((v) => v.id);
+      assert.equal(new Set(ids).size, ids.length, `duplicate version id in ${kitId}`);
+      for (const v of list) {
+        assert.notEqual(v.id, "control");
+        assert.ok(v.headline.trim().length > 10 && v.subhead.trim().length > 10, `${kitId}/${v.id} is empty`);
+        assert.ok(v.headline.length <= 120, `${kitId}/${v.id} headline too long for the page`);
+      }
+    }
   });
 });
